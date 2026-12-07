@@ -133,6 +133,10 @@ Critical path: `reg_a_reg[3] → mac_out_reg[10]` — the multiply-accumulate da
 
 *Standard-cell rows with M1 (blue) local routing, M2 (red) / M3 (green) routing, power stripes and the core power ring. Rendered directly from the verified GDSII.*
 
+![Layout detail](docs/images/layout_detail.png)
+
+*Zoomed detail: individual standard cells with their internal M1 routing meshes, contacts, M2/M3 interconnect, and the horizontal/vertical power straps with via arrays.*
+
 ---
 
 ## 5. Physical Verification (DRC / LVS)
