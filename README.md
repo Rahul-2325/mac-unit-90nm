@@ -143,6 +143,8 @@ Critical path: `reg_a_reg[3] → mac_out_reg[10]` — the multiply-accumulate da
 
 **Cadence PVS 22.20** with the foundry 90 nm rule decks, run against a correctly merged GDS (design + `gsclib090` leaf cells, foundry layer mapping).
 
+> 📖 **Full step-by-step walkthrough** — how to extract the rule deck, prepare the GDS, run DRC from GUI or terminal, read the error database coordinates, and rectify violations: **[docs/DRC_VERIFICATION_GUIDE.md](docs/DRC_VERIFICATION_GUIDE.md)**
+
 ### The debugging story
 
 Initial verification exposed two real-world problems:
@@ -207,7 +209,9 @@ Final signoff GDS: [`verification/gds/mac_final.gds`](verification/gds/mac_final
 │   ├── lvs/                     # LVS deck + comparison report
 │   ├── gds/mac_final.gds        # final signed-off layout
 │   └── mac_postroute_lvs.v      # LVS source netlist
-└── docs/images/                 # all figures used above
+└── docs/
+    ├── DRC_VERIFICATION_GUIDE.md  # complete how-to: rules → run → errors → fixes
+    └── images/                    # all figures used above
 ```
 
 ## Tools & Environment
