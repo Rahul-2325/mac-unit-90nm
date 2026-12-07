@@ -1,0 +1,1300 @@
+#IFNDEF FILTER_DGS_TIED_MOS 
+ LVS_FILTER_OPTION AG RC RE RG; 
+#ELSE 
+ LVS_FILTER_OPTION AB RC RE RG; 
+#ENDIF
+
+variable R_metal1  0.08
+variable R_metal2_7  0.06
+variable R_metal8_9  0.02
+
+
+input_scale 2000;
+grid 5;
+unit -length u;
+text_depth -primary;
+mask_svdb_dir "svdb";
+
+//layout_preserve_case -property yes;
+layout_preserve_case -net NO;
+lvs_power_name "VDD" "AVDD" "VDD!" "vdd!" "VDD" "vdd";
+lvs_ground_name "VSS" "AVSS" "GND!" "gnd!" "VSS!" "GND" "gnd" "vss";
+//lvs_cpoint "*[*]" "*<*>";
+//output_special_text YES;
+//lvs_spice NO -slash_is_space;
+lvs_compare_port_names YES;
+//hcell controller controller;
+//include ../pvs_pin_text.txt
+//add_text CTS_1 250.995 243.745 11;
+//layout_depth -primary;
+//lvs_compare_case NO;
+//virtual_connect -name CTS?;
+lvs_cname yes -cell;
+lvs_cname yes -pin;
+lvs_cname yes -net;
+lvs_cname yes -instance;
+//lvs_non_user_name -net "CTS_1";
+//lvs_black_box controller -layout;
+
+layer_def empty 999;
+layer_def BJTdum 1000;
+layer_map 15 -datatype 0 1000;
+layer_def Bondpad 1001;
+layer_map 36 -datatype 0 1001;
+layer_def Cap3dum 1002;
+layer_map 84 -datatype 0 1002;
+layer_def CapMetal 1003;
+layer_map 14 -datatype 0 1003;
+layer_def Capdum 1004;
+layer_map 12 -datatype 0 1004;
+layer_def Cont 1005;
+layer_map 6 -datatype 0 1005;
+layer_def DIOdummy 1006;
+layer_map 22 -datatype 0 1006;
+layer_def IND2dummy 1007;
+layer_map 17 -datatype 0 1007;
+layer_def IND3dummy 1008;
+layer_map 70 -datatype 0 1008;
+layer_def INDdummy 1009;
+layer_map 16 -datatype 0 1009;
+layer_def M1Resdum 1010;
+layer_map 75 -datatype 0 1010;
+layer_def M2Resdum 1011;
+layer_map 76 -datatype 0 1011;
+layer_def M3Resdum 1012;
+layer_map 77 -datatype 0 1012;
+layer_def M4Resdum 1013;
+layer_map 78 -datatype 0 1013;
+layer_def M5Resdum 1014;
+layer_map 79 -datatype 0 1014;
+layer_def M6Resdum 1015;
+layer_map 80 -datatype 0 1015;
+layer_def M7Resdum 1016;
+layer_map 81 -datatype 0 1016;
+layer_def M8Resdum 1017;
+layer_map 82 -datatype 0 1017;
+layer_def M9Resdum 1018;
+layer_map 83 -datatype 0 1018;
+layer_def Metal1_d 1019;
+layer_map 7 -datatype 0 1019;
+layer_def Metal1_d_text 1020;
+layer_map 7 -texttype 3 1020;
+text_layer Metal1_d_text;
+layer_def Metal1_f 1021;
+layer_map 7 -datatype 5 1021;
+layer_def Metal1_n 1022;
+layer_map 7 -datatype 4 1022;
+layer_def Metal1_p 1023;
+layer_map 7 -datatype 1 1023;
+layer_def Metal1_p_text 1024;
+layer_map 7 -texttype 3 1024;
+text_layer Metal1_p_text;
+layer_def Metal1_slot 1025;
+layer_map 7 -datatype 2 1025;
+layer_def Metal2_d 1026;
+layer_map 9 -datatype 0 1026;
+layer_def Metal2_d_text 1027;
+layer_map 9 -texttype 3 1027;
+text_layer Metal2_d_text;
+layer_def Metal2_f 1028;
+layer_map 9 -datatype 5 1028;
+layer_def Metal2_n 1029;
+layer_map 9 -datatype 4 1029;
+layer_def Metal2_p 1030;
+layer_map 9 -datatype 1 1030;
+layer_def Metal2_p_text 1031;
+layer_map 9 -texttype 3 1031;
+text_layer Metal2_p_text;
+layer_def Metal2_slot 1032;
+layer_map 9 -datatype 2 1032;
+layer_def Metal3_d 1033;
+layer_map 11 -datatype 0 1033;
+layer_def Metal3_d_text 1034;
+layer_map 11 -texttype 3 1034;
+text_layer Metal3_d_text;
+layer_def Metal3_f 1035;
+layer_map 11 -datatype 5 1035;
+layer_def Metal3_n 1036;
+layer_map 11 -datatype 4 1036;
+layer_def Metal3_p 1037;
+layer_map 11 -datatype 1 1037;
+layer_def Metal3_p_text 1038;
+layer_map 11 -texttype 3 1038;
+text_layer Metal3_p_text;
+layer_def Metal3_slot 1039;
+layer_map 11 -datatype 2 1039;
+layer_def Metal4_d 1040;
+layer_map 31 -datatype 0 1040;
+layer_def Metal4_d_text 1041;
+layer_map 31 -texttype 3 1041;
+text_layer Metal4_d_text;
+layer_def Metal4_f 1042;
+layer_map 31 -datatype 5 1042;
+layer_def Metal4_n 1043;
+layer_map 31 -datatype 4 1043;
+layer_def Metal4_p 1044;
+layer_map 31 -datatype 1 1044;
+layer_def Metal4_p_text 1045;
+layer_map 31 -texttype 3 1045;
+text_layer Metal4_p_text;
+layer_def Metal4_slot 1046;
+layer_map 31 -datatype 2 1046;
+layer_def Metal5_d 1047;
+layer_map 33 -datatype 0 1047;
+layer_def Metal5_d_text 1048;
+layer_map 33 -texttype 3 1048;
+text_layer Metal5_d_text;
+layer_def Metal5_f 1049;
+layer_map 33 -datatype 5 1049;
+layer_def Metal5_n 1050;
+layer_map 33 -datatype 4 1050;
+layer_def Metal5_p 1051;
+layer_map 33 -datatype 1 1051;
+layer_def Metal5_p_text 1052;
+layer_map 33 -texttype 3 1052;
+text_layer Metal5_p_text;
+layer_def Metal5_slot 1053;
+layer_map 33 -datatype 2 1053;
+layer_def Metal6_d 1054;
+layer_map 35 -datatype 0 1054;
+layer_def Metal6_d_text 1055;
+layer_map 35 -texttype 3 1055;
+text_layer Metal6_d_text;
+layer_def Metal6_f 1056;
+layer_map 35 -datatype 5 1056;
+layer_def Metal6_n 1057;
+layer_map 35 -datatype 4 1057;
+layer_def Metal6_p 1058;
+layer_map 35 -datatype 1 1058;
+layer_def Metal6_p_text 1059;
+layer_map 35 -texttype 3 1059;
+text_layer Metal6_p_text;
+layer_def Metal6_slot 1060;
+layer_map 35 -datatype 2 1060;
+layer_def Metal7_d 1061;
+layer_map 38 -datatype 0 1061;
+layer_def Metal7_d_text 1062;
+layer_map 38 -texttype 3 1062;
+text_layer Metal7_d_text;
+layer_def Metal7_f 1063;
+layer_map 38 -datatype 5 1063;
+layer_def Metal7_n 1064;
+layer_map 38 -datatype 4 1064;
+layer_def Metal7_p 1065;
+layer_map 38 -datatype 1 1065;
+layer_def Metal7_p_text 1066;
+layer_map 38 -texttype 3 1066;
+text_layer Metal7_p_text;
+layer_def Metal7_slot 1067;
+layer_map 38 -datatype 2 1067;
+layer_def Metal8_d 1068;
+layer_map 40 -datatype 0 1068;
+layer_def Metal8_d_text 1069;
+layer_map 40 -texttype 3 1069;
+text_layer Metal8_d_text;
+layer_def Metal8_f 1070;
+layer_map 40 -datatype 5 1070;
+layer_def Metal8_n 1071;
+layer_map 40 -datatype 4 1071;
+layer_def Metal8_p 1072;
+layer_map 40 -datatype 1 1072;
+layer_def Metal8_p_text 1073;
+layer_map 40 -texttype 3 1073;
+text_layer Metal8_p_text;
+layer_def Metal8_slot 1074;
+layer_map 40 -datatype 2 1074;
+layer_def Metal9_d 1075;
+layer_map 42 -datatype 0 1075;
+layer_def Metal9_d_text 1076;
+layer_map 42 -texttype 3 1076;
+text_layer Metal9_d_text;
+layer_def Metal9_f 1077;
+layer_map 42 -datatype 5 1077;
+layer_def Metal9_n 1078;
+layer_map 42 -datatype 4 1078;
+layer_def Metal9_p 1079;
+layer_map 42 -datatype 1 1079;
+layer_def Metal9_p_text 1080;
+layer_map 42 -texttype 3 1080;
+text_layer Metal9_p_text;
+layer_def Metal9_slot 1081;
+layer_map 42 -datatype 2 1081;
+layer_def NPNdummy 1082;
+layer_map 20 -datatype 0 1082;
+layer_def Nburied 1083;
+layer_map 19 -datatype 0 1083;
+layer_def Nhvt 1084;
+layer_map 18 -datatype 0 1084;
+layer_def Nimp 1085;
+layer_map 4 -datatype 0 1085;
+layer_def Nwell 1086;
+layer_map 2 -datatype 0 1086;
+layer_def Nzvt 1087;
+layer_map 52 -datatype 0 1087;
+layer_def Oxide 1088;
+layer_map 1 -datatype 0 1088;
+layer_def Oxide_thk 1089;
+layer_map 24 -datatype 0 1089;
+layer_def PNPdummy 1090;
+layer_map 21 -datatype 0 1090;
+layer_def Phvt 1091;
+layer_map 23 -datatype 0 1091;
+layer_def Pimp 1092;
+layer_map 5 -datatype 0 1092;
+layer_def Poly 1093;
+layer_map 3 -datatype 0 1093;
+layer_def Psub 1094;
+layer_map 25 -datatype 0 1094;
+layer_def ResWdum 1095;
+layer_map 71 -datatype 0 1095;
+layer_def Resdum 1096;
+layer_map 13 -datatype 0 1096;
+layer_def SiProt 1097;
+layer_map 72 -datatype 0 1097;
+layer_def VPNP2dum 1098;
+layer_map 60 -datatype 0 1098;
+layer_def VPNP5dum 1099;
+layer_map 61 -datatype 0 1099;
+layer_def VPNP10dum 1100;
+layer_map 62 -datatype 0 1100;
+layer_def Via1 1101;
+layer_map 8 -datatype 0 1101;
+layer_def Via2 1102;
+layer_map 10 -datatype 0 1102;
+layer_def Via3 1103;
+layer_map 30 -datatype 0 1103;
+layer_def Via4 1104;
+layer_map 32 -datatype 0 1104;
+layer_def Via5 1105;
+layer_map 34 -datatype 0 1105;
+layer_def Via6 1106;
+layer_map 37 -datatype 0 1106;
+layer_def Via7 1107;
+layer_map 39 -datatype 0 1107;
+layer_def Via8 1108;
+layer_map 41 -datatype 0 1108;
+extent bulk;
+and Metal1_d Metal1_p Metal1_v;
+// Metal2_v=Metal2_p and Metal2_d
+and Metal2_d Metal2_p Metal2_v;
+// Metal3_v=Metal3_p and Metal3_d
+and Metal3_d Metal3_p Metal3_v;
+// Metal4_v=Metal4_p and Metal4_d
+and Metal4_d Metal4_p Metal4_v;
+// Metal5_v=Metal5_p and Metal5_d
+and Metal5_d Metal5_p Metal5_v;
+// Metal6_v=Metal6_p and Metal6_d
+and Metal6_d Metal6_p Metal6_v;
+// Metal7_v=Metal7_p and Metal7_d
+and Metal7_d Metal7_p Metal7_v;
+// Metal8_v=Metal8_p and Metal8_d
+and Metal8_d Metal8_p Metal8_v;
+// Metal9_v=Metal9_p and Metal9_d
+and Metal9_d Metal9_p Metal9_v;
+// cont_poly=Cont and Poly
+and Cont Poly cont_poly;
+// ind_term1=INDdummy and IND2dummy
+and IND2dummy INDdummy ind_term1;
+// ind_term2=INDdummy and IND3dummy
+and IND3dummy INDdummy ind_term2;
+// nactive=Nimp and Oxide
+and Nimp Oxide nactive;
+// nb_tap=Nburied and Nwell
+and Nburied Nwell nb_tap;
+// npn_base=Psub and NPNdummy
+and NPNdummy Psub npn_base;
+// pactive=Pimp and Oxide
+and Oxide Pimp pactive;
+// pdiff=pactive andnot Poly
+not pactive Poly pdiff;
+// poly_conn=Poly andnot Resdum
+not Poly Resdum poly_conn;
+// ndiff=(nactive andnot poly_conn)
+not nactive poly_conn ndiff;
+// via2_cap=Via2 and CapMetal
+and CapMetal Via2 via2_cap;
+// _rnwellod=(Nwell and SiProt) and ResWdum
+and Nwell SiProt L40182;
+and L40182 ResWdum _rnwellod;
+// _rnwellsti=(Nwell notInteract SiProt) and ResWdum
+select -interact Nwell SiProt -not L25544;
+and L25544 ResWdum _rnwellsti;
+// cont_base=Cont and npn_base and pdiff
+and Cont npn_base L82025;
+and L82025 pdiff cont_base;
+// ndiff_conn=ndiff andnot Resdum andnot NPNdummy
+not ndiff Resdum L46829;
+not L46829 NPNdummy ndiff_conn;
+// cont_ndiff=Cont and ndiff_conn
+and Cont ndiff_conn cont_ndiff;
+// ntap=Nwell and ndiff_conn
+and Nwell ndiff_conn ntap;
+// npn_coll=Nwell andnot ResWdum and NPNdummy
+not Nwell ResWdum L59011;
+and L59011 NPNdummy npn_coll;
+// cont_coll=Cont and npn_coll andnot Psub
+and Cont npn_coll L25060;
+not L25060 Psub cont_coll;
+// nwell_conn=Nwell andnot ResWdum andnot NPNdummy
+not L59011 NPNdummy nwell_conn;
+// pdiff_conn=pdiff andnot Resdum andnot NPNdummy
+not pdiff Resdum L12267;
+not L12267 NPNdummy pdiff_conn;
+// _pnp=(pdiff_conn and PNPdummy)
+and PNPdummy pdiff_conn _pnp;
+// cont_pdiff=Cont and pdiff_conn
+and Cont pdiff_conn cont_pdiff;
+// ptap=(pdiff_conn andnot Nwell)
+not pdiff_conn Nwell ptap;
+// _vpnp2=(pdiff_conn and BJTdum and VPNP2dum)
+and BJTdum pdiff_conn L68803;
+and L68803 VPNP2dum _vpnp2;
+// _vpnp5=(pdiff_conn and BJTdum and VPNP5dum)
+and L68803 VPNP5dum _vpnp5;
+// _vpnp10=(pdiff_conn and BJTdum and VPNP10dum)
+and L68803 VPNP10dum _vpnp10;
+// Metal1_d_n=if MergePinAndNet Metal1_d or Metal1_n else Metal1_d
+copy Metal1_d Metal1_d_n;
+// Metal1=Metal1_d_n or Metal1_p or Metal1_f
+or Metal1_d_n Metal1_p L59680;
+or L59680 Metal1_f Metal1;
+// _resm1=(Metal1 andnot Metal1_slot) and M1Resdum
+not Metal1 Metal1_slot L32159;
+and L32159 M1Resdum _resm1;
+// metal1_conn=(Metal1 andnot Metal1_slot) andnot M1Resdum
+not L32159 M1Resdum metal1_conn;
+// Metal2_d_n=if MergePinAndNet Metal2_d or Metal2_n else Metal2_d
+copy Metal2_d Metal2_d_n;
+// Metal2=Metal2_d_n or Metal2_p or Metal2_f
+or Metal2_d_n Metal2_p L17344;
+or L17344 Metal2_f Metal2;
+// _resm2=(Metal2 andnot Metal2_slot) and M2Resdum
+not Metal2 Metal2_slot L6015;
+and L6015 M2Resdum _resm2;
+// ind_term1_tap=Metal2 and INDdummy and IND2dummy
+and INDdummy Metal2 L41497;
+and IND2dummy L41497 ind_term1_tap;
+// ind_term2_tap=Metal2 and INDdummy and IND3dummy
+and IND3dummy L41497 ind_term2_tap;
+// metal2_conn=(Metal2 andnot Metal2_slot) andnot M2Resdum
+not L6015 M2Resdum metal2_conn;
+// MIMCAP=CapMetal and metal2_conn
+and CapMetal metal2_conn MIMCAP;
+// Metal3_d_n=if MergePinAndNet Metal3_d or Metal3_n else Metal3_d
+copy Metal3_d Metal3_d_n;
+// Metal3=Metal3_d_n or Metal3_p or Metal3_f
+or Metal3_d_n Metal3_p L92288;
+or L92288 Metal3_f Metal3;
+// _resm3=(Metal3 andnot Metal3_slot) and M3Resdum
+not Metal3 Metal3_slot L79871;
+and L79871 M3Resdum _resm3;
+// metal3_conn=(Metal3 andnot Metal3_slot) andnot M3Resdum
+not L79871 M3Resdum metal3_conn;
+// Metal4_d_n=if MergePinAndNet Metal4_d or Metal4_n else Metal4_d
+copy Metal4_d Metal4_d_n;
+// Metal4=Metal4_d_n or Metal4_p or Metal4_f
+or Metal4_d_n Metal4_p L34624;
+or L34624 Metal4_f Metal4;
+// _resm4=(Metal4 andnot Metal4_slot) and M4Resdum
+not Metal4 Metal4_slot L53727;
+and L53727 M4Resdum _resm4;
+// metal4_conn=(Metal4 andnot Metal4_slot) andnot M4Resdum
+not L53727 M4Resdum metal4_conn;
+// Metal5_d_n=if MergePinAndNet Metal5_d or Metal5_n else Metal5_d
+copy Metal5_d Metal5_d_n;
+// Metal5=Metal5_d_n or Metal5_p or Metal5_f
+or Metal5_d_n Metal5_p L76960;
+or L76960 Metal5_f Metal5;
+// _resm5=(Metal5 andnot Metal5_slot) and M5Resdum
+not Metal5 Metal5_slot L27583;
+and L27583 M5Resdum _resm5;
+// metal5_conn=(Metal5 andnot Metal5_slot) andnot M5Resdum
+not L27583 M5Resdum metal5_conn;
+// Metal6_d_n=if MergePinAndNet Metal6_d or Metal6_n else Metal6_d
+copy Metal6_d Metal6_d_n;
+// Metal6=Metal6_d_n or Metal6_p or Metal6_f
+or Metal6_d_n Metal6_p L19296;
+or L19296 Metal6_f Metal6;
+// _resm6=(Metal6 andnot Metal6_slot) and M6Resdum
+not Metal6 Metal6_slot L65857;
+and L65857 M6Resdum _resm6;
+// metal6_conn=(Metal6 andnot Metal6_slot) andnot M6Resdum
+not L65857 M6Resdum metal6_conn;
+// Metal7_d_n=if MergePinAndNet Metal7_d or Metal7_n else Metal7_d
+copy Metal7_d Metal7_d_n;
+// Metal7=Metal7_d_n or Metal7_p or Metal7_f
+or Metal7_d_n Metal7_p L38368;
+or L38368 Metal7_f Metal7;
+// _resm7=(Metal7 andnot Metal7_slot) and M7Resdum
+not Metal7 Metal7_slot L92001;
+and L92001 M7Resdum _resm7;
+// metal7_conn=(Metal7 andnot Metal7_slot) andnot M7Resdum
+not L92001 M7Resdum metal7_conn;
+// Metal8_d_n=if MergePinAndNet Metal8_d or Metal8_n else Metal8_d
+copy Metal8_d Metal8_d_n;
+// Metal8=Metal8_d_n or Metal8_p or Metal8_f
+or Metal8_d_n Metal8_p L96032;
+or L96032 Metal8_f Metal8;
+// _resm8=(Metal8 andnot Metal8_slot) and M8Resdum
+not Metal8 Metal8_slot L18145;
+and L18145 M8Resdum _resm8;
+// metal8_conn=(Metal8 andnot Metal8_slot) andnot M8Resdum
+not L18145 M8Resdum metal8_conn;
+// Metal9_d_n=if MergePinAndNet Metal9_d or Metal9_n else Metal9_d
+copy Metal9_d Metal9_d_n;
+// Metal9=Metal9_d_n or Metal9_p or Metal9_f
+or Metal9_d_n Metal9_p L53696;
+or L53696 Metal9_f Metal9;
+// bp_tap=Bondpad and Metal9
+and Bondpad Metal9 bp_tap;
+// _resm9=(Metal9 andnot Metal9_slot) and M9Resdum
+not Metal9 Metal9_slot L44289;
+and L44289 M9Resdum _resm9;
+// metal9_conn=(Metal9 andnot Metal9_slot) andnot M9Resdum
+not L44289 M9Resdum metal9_conn;
+// _ndio=(DIOdummy and Oxide and Nimp) andnot Nwell
+and DIOdummy Oxide L54696;
+and L54696 Nimp L65805;
+not L65805 Nwell _ndio;
+// _pdio=(DIOdummy and Oxide and Pimp) and Nwell
+and L54696 Pimp L25387;
+and L25387 Nwell _pdio;
+// npn_emit=ndiff andnot Resdum and NPNdummy and Psub
+and L46829 NPNdummy L69474;
+and L69474 Psub npn_emit;
+// _npn=(npn_emit and NPNdummy)
+and NPNdummy npn_emit _npn;
+// cont_emit=Cont and npn_emit
+and Cont npn_emit cont_emit;
+// via2_out_capInd=Via2 and Metal2 andnot (CapMetal or INDdummy)
+and Metal2 Via2 L98704;
+or CapMetal INDdummy L47735;
+not L98704 L47735 via2_out_capInd;
+// _pmos_12_hvt=(((Oxide andnot Oxide_thk) and Poly) and Pimp) and Phvt
+not Oxide Oxide_thk L28394;
+and L28394 Poly L66375;
+and L66375 Pimp L29970;
+and L29970 Phvt _pmos_12_hvt;
+// _pmoscap_25=((Oxide and Oxide_thk) and Poly) and Pimp and Capdum
+and Oxide Oxide_thk L24975;
+and L24975 Poly L98842;
+and L98842 Pimp L73768;
+and Capdum L73768 _pmoscap_25;
+// _pmoscap_25_3=((Oxide and Oxide_thk) and Poly) and Pimp and Cap3dum
+and Cap3dum L73768 _pmoscap_25_3;
+// _rndiff=(((Oxide and Nimp) notInteract SiProt) and Resdum) andnot Nwell
+select -interact nactive SiProt -not L62496;
+and L62496 Resdum L426;
+not L426 Nwell _rndiff;
+// _rndiff_nosal=(((Oxide and Nimp) and SiProt) and Resdum) andnot Nwell
+and SiProt nactive L18758;
+and L18758 Resdum L23316;
+not L23316 Nwell _rndiff_nosal;
+// _rnpoly=((Poly andnot SiProt) and Nimp) and Resdum andnot Nwell
+not Poly SiProt L90381;
+and L90381 Nimp L49196;
+and L49196 Resdum L17878;
+not L17878 Nwell _rnpoly;
+// _rnpoly_nosal=((Poly and SiProt) and Nimp) and Resdum andnot Nwell
+and Poly SiProt L5240;
+and L5240 Nimp L1378;
+and L1378 Resdum L66582;
+not L66582 Nwell _rnpoly_nosal;
+// _rnpolynw=((Poly andnot SiProt) and Nimp) and Resdum and Nwell
+and L17878 Nwell _rnpolynw;
+// _rnpolynw_nosal=((Poly and SiProt) and Nimp) and Resdum and Nwell
+and L66582 Nwell _rnpolynw_nosal;
+// _rpdiff=(((Oxide and Pimp) notInteract SiProt) and Resdum) and Nwell
+select -interact pactive SiProt -not L79746;
+and L79746 Resdum L22728;
+and L22728 Nwell _rpdiff;
+// _rpdiff_nosal=(((Oxide and Pimp) and SiProt) and Resdum) and Nwell
+and SiProt pactive L88604;
+and L88604 Resdum L197;
+and L197 Nwell _rpdiff_nosal;
+// _rppoly=((Poly andnot SiProt) and Pimp) and Resdum andnot Nwell
+and L90381 Pimp L8778;
+and L8778 Resdum L54937;
+not L54937 Nwell _rppoly;
+// _rppoly_nosal=((Poly and SiProt) and Pimp) and Resdum andnot Nwell
+and L5240 Pimp L60960;
+and L60960 Resdum L4294;
+not L4294 Nwell _rppoly_nosal;
+// _rppolynw=((Poly andnot SiProt) and Pimp) and Resdum and Nwell
+and L54937 Nwell _rppolynw;
+// _rppolynw_nosal=((Poly and SiProt) and Pimp) and Resdum and Nwell
+and L4294 Nwell _rppolynw_nosal;
+// _pmos_25=((Oxide and Oxide_thk) and Poly) and Pimp andnot (Capdum or Cap3dum)
+or Cap3dum Capdum L8948;
+not L73768 L8948 _pmos_25;
+// _pmoscap_12=(((Oxide andnot Oxide_thk) and Poly) and Pimp) andnot Phvt and Capdum
+not L29970 Phvt L62733;
+and Capdum L62733 _pmoscap_12;
+// _pmoscap_12_3=(((Oxide andnot Oxide_thk) and Poly) and Pimp) andnot Phvt and Cap3dum
+and Cap3dum L62733 _pmoscap_12_3;
+// _nmos_12_hvt=(((((Oxide andnot Oxide_thk) and Poly) and Nimp) andnot Nzvt) and Nhvt)
+//  andnot Nburied
+and L66375 Nimp L89552;
+not L89552 Nzvt L25441;
+and L25441 Nhvt L941;
+not L941 Nburied _nmos_12_hvt;
+// _nmos_12_iso=(((((Oxide andnot Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot
+//  Nhvt) and Nburied
+not L25441 Nhvt L70734;
+and L70734 Nburied _nmos_12_iso;
+// _nmos_12_native=(((((Oxide andnot Oxide_thk) and Poly) and Nimp) and Nzvt) andnot
+//  Nhvt) andnot Nburied
+and L89552 Nzvt L70180;
+not L70180 Nhvt L21328;
+not L21328 Nburied _nmos_12_native;
+// _nmos_25_native=(((((Oxide and Oxide_thk) and Poly) and Nimp) and Nzvt) andnot Nhvt)
+//  andnot Nburied
+and L98842 Nimp L14186;
+and L14186 Nzvt L15681;
+not L15681 Nhvt L10869;
+not L10869 Nburied _nmos_25_native;
+// _pmos_12=(((Oxide andnot Oxide_thk) and Poly) and Pimp) andnot Phvt andnot (Capdum
+//  or Cap3dum)
+not L62733 L8948 _pmos_12;
+// psubstrate=(bulk andnot (Nburied and Nwell)) andnot (Psub andnot (Psub size -0.001))
+//  andnot NPNdummy
+not bulk nb_tap L14174;
+size Psub -by -0.001 L86601;
+not Psub L86601 L7495;
+not L14174 L7495 L43912;
+not L43912 NPNdummy psubstrate;
+// _nmoscap_12=(((((Oxide andnot Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot
+//  Nhvt) andnot Nburied and Capdum
+not L70734 Nburied L8530;
+and Capdum L8530 _nmoscap_12;
+// _nmoscap_12_3=(((((Oxide andnot Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot
+//  Nhvt) andnot Nburied and Cap3dum
+and Cap3dum L8530 _nmoscap_12_3;
+// _nmoscap_25=(((((Oxide and Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot Nhvt)
+//  andnot Nburied and Capdum
+not L14186 Nzvt L55994;
+not L55994 Nhvt L55604;
+not L55604 Nburied L64343;
+and Capdum L64343 _nmoscap_25;
+// _nmoscap_25_3=(((((Oxide and Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot Nhvt)
+//  andnot Nburied and Cap3dum
+and Cap3dum L64343 _nmoscap_25_3;
+// _nmos_12=(((((Oxide andnot Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot Nhvt)
+//  andnot Nburied andnot (Capdum or Cap3dum)
+not L8530 L8948 _nmos_12;
+// _nmos_25=(((((Oxide and Oxide_thk) and Poly) and Nimp) andnot Nzvt) andnot Nhvt)
+//  andnot Nburied andnot (Capdum or Cap3dum)
+not L64343 L8948 _nmos_25;
+connect Bondpad metal9_conn -by bp_tap;
+connect Metal9_p metal9_conn -by Metal9_v;
+connect metal9_conn metal8_conn -by Via8;
+connect Metal8_p metal8_conn -by Metal8_v;
+connect metal8_conn metal7_conn -by Via7;
+connect Metal7_p metal7_conn -by Metal7_v;
+connect metal7_conn metal6_conn -by Via6;
+connect Metal6_p metal6_conn -by Metal6_v;
+connect metal6_conn metal5_conn -by Via5;
+connect Metal5_p metal5_conn -by Metal5_v;
+connect metal5_conn metal4_conn -by Via4;
+connect Metal4_p metal4_conn -by Metal4_v;
+connect metal4_conn metal3_conn -by Via3;
+connect Metal3_p metal3_conn -by Metal3_v;
+connect metal3_conn CapMetal -by via2_cap;
+connect metal3_conn metal2_conn -by via2_out_capInd;
+connect Metal2_p metal2_conn -by Metal2_v;
+connect metal2_conn metal1_conn -by Via1;
+connect metal2_conn ind_term1 -by ind_term1_tap;
+connect metal2_conn ind_term2 -by ind_term2_tap;
+connect Metal1_p metal1_conn -by Metal1_v;
+connect metal1_conn poly_conn -by cont_poly;
+connect metal1_conn pdiff_conn -by cont_pdiff;
+connect metal1_conn ndiff_conn -by cont_ndiff;
+connect metal1_conn npn_emit -by cont_emit;
+connect metal1_conn npn_base -by cont_base;
+connect metal1_conn npn_coll -by cont_coll;
+sconnect pdiff_conn psubstrate -by ptap;
+lvs_softchk psubstrate -type CONTACT;
+sconnect ndiff_conn nwell_conn -by ntap;
+lvs_softchk nwell_conn -type CONTACT;
+sconnect nwell_conn Nburied -by nb_tap;
+lvs_softchk Nburied -type CONTACT;
+port -text_layer Metal1_p_text;
+port -text_layer Metal1_d_text;
+port -text_layer Metal2_p_text;
+port -text_layer Metal2_d_text; 
+port -text_layer Metal3_p_text;
+port -text_layer Metal3_d_text;
+port -text_layer Metal4_p_text;
+port -text_layer Metal4_d_text;
+port -text_layer Metal5_p_text;
+port -text_layer Metal5_d_text;
+port -text_layer Metal6_p_text;
+port -text_layer Metal6_d_text;
+port -text_layer Metal7_p_text;
+port -text_layer Metal7_d_text;
+port -text_layer Metal8_p_text;
+port -text_layer Metal8_d_text;
+port -text_layer Metal9_p_text;
+port -text_layer Metal9_d_text;
+attach Metal9_d_text Metal9_d;
+attach Metal9_d_text metal9_conn;
+attach Metal9_p_text Metal9_p;
+attach Metal9_p_text metal9_conn;
+attach Metal8_d_text Metal8_d;
+attach Metal8_d_text metal8_conn;
+attach Metal8_p_text Metal8_p;
+attach Metal8_p_text metal8_conn;
+attach Metal7_d_text Metal7_d;
+attach Metal7_d_text metal7_conn;
+attach Metal7_p_text Metal7_p;
+attach Metal7_p_text metal7_conn;
+attach Metal6_d_text Metal6_d;
+attach Metal6_d_text metal6_conn;
+attach Metal6_p_text Metal6_p;
+attach Metal6_p_text metal6_conn;
+attach Metal5_d_text Metal5_d;
+attach Metal5_d_text metal5_conn;
+attach Metal5_p_text Metal5_p;
+attach Metal5_p_text metal5_conn;
+attach Metal4_d_text Metal4_d;
+attach Metal4_d_text metal4_conn;
+attach Metal4_p_text Metal4_p;
+attach Metal4_p_text metal4_conn;
+attach Metal3_d_text Metal3_d;
+attach Metal3_d_text metal3_conn;
+attach Metal3_p_text Metal3_p;
+attach Metal3_p_text metal3_conn;
+attach Metal2_d_text Metal2_d;
+attach Metal2_d_text metal2_conn;
+attach Metal2_p_text Metal2_p;
+attach Metal2_p_text metal2_conn;
+attach Metal1_d_text Metal1_d;
+attach Metal1_d_text Metal1_conn;
+attach Metal1_p_text Metal1_p;
+attach Metal1_p_text metal1_conn;
+device MN (nmos1v) _nmos_12 poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmos_12 , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmos_12 , ndiff_conn ) / 2 
+      w = width 
+      fw = width 
+      simW = width 
+      l = LENGTH 
+ ];
+//    w=width*1e-6
+//    fw=width*1e-6
+//    simW=width*1e-6
+//    l=length*1e-6
+lvs_check_property MN(nmos1v) l  l -tolerance 0
+lvs_check_property MN(nmos1v) w w -tolerance 0
+device MN (nmos1v_hvt) _nmos_12_hvt poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmos_12_hvt , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmos_12_hvt , ndiff_conn ) / 2 
+      w = width 
+      fw = width 
+      simW = width 
+      l = LENGTH 
+ ];
+
+lvs_check_property MN(nmos1v_hvt) l l -tolerance 0
+lvs_check_property MN(nmos1v_hvt) w w -tolerance 0
+
+device MN (nmos1v_iso) _nmos_12_iso poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) Nburied (T) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmos_12_iso , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmos_12_iso , ndiff_conn ) / 2 
+      w = width 
+      fw = width 
+      simW = width 
+      l = LENGTH 
+ ];
+lvs_check_property MN(nmos1v_iso) l l -tolerance 0
+lvs_check_property MN(nmos1v_iso) w w -tolerance 0
+
+device MN (nmos1v_nat) _nmos_12_native poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmos_12_native , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmos_12_native , ndiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MN(nmos1v_nat) l l -tolerance 0
+lvs_check_property MN(nmos1v_nat) w w -tolerance 0
+
+device MN (nmos2v) _nmos_25 poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmos_25 , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmos_25 , ndiff_conn ) / 2 
+      w = width 
+      fw = width 
+      simW = width 
+      l = LENGTH 
+ ];
+lvs_check_property MN(nmos2v) l l -tolerance 0
+lvs_check_property MN(nmos2v) w w -tolerance 0
+
+device MN (nmos2v_nat) _nmos_25_native poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmos_25_native , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmos_25_native , ndiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MN(nmos2v_nat) l l -tolerance 0
+lvs_check_property MN(nmos2v_nat) w w -tolerance 0
+
+device MP (pmos1v) _pmos_12 poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmos_12 , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmos_12 , pdiff_conn ) / 2 
+      w = width 
+      fw = width  
+      simW = width  
+      l = LENGTH  
+ //     w = width * 1e-06 
+ / /    fw = width * 1e-06 
+ //     simW = width * 1e-06 
+ //     l = LENGTH * 1e-06 
+ ];
+lvs_check_property MP(pmos1v) l l -tolerance 0
+lvs_check_property MP(pmos1v) w w -tolerance 0
+
+device MP (pmos1v_hvt) _pmos_12_hvt poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmos_12_hvt , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmos_12_hvt , pdiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MP(pmos1v_hvt) l l -tolerance 0
+lvs_check_property MP(pmos1v_hvt) w w -tolerance 0
+
+device MP (pmos2v) _pmos_25 poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmos_25 , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmos_25 , pdiff_conn ) / 2 
+      w = width 
+      fw = width 
+      simW = width 
+      l = LENGTH 
+ ];
+lvs_check_property MP(pmos2v) l l -tolerance 0
+lvs_check_property MP(pmos2v) w w -tolerance 0
+
+device MP (pmoscap1v) _pmoscap_12 poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmoscap_12 , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmoscap_12 , pdiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MP(pmoscap1v) l l -tolerance 0
+lvs_check_property MP(pmoscap1v) w w -tolerance 0
+
+device MP (pmoscap2v) _pmoscap_25 poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmoscap_25 , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmoscap_25 , pdiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MP(pmoscap2v) l l -tolerance 0
+lvs_check_property MP(pmoscap2v) w w -tolerance 0
+
+device MP (pmoscap1v3) _pmoscap_12_3 poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmoscap_12_3 , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmoscap_12_3 , pdiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MP(pmoscap1v3) l l -tolerance 0
+lvs_check_property MP(pmoscap1v3) w w -tolerance 0
+
+device MP (pmoscap2v3) _pmoscap_25_3 poly_conn (G) pdiff_conn (S) pdiff_conn (D) nwell_conn (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _pmoscap_25_3 , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _pmoscap_25_3 , pdiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MP(pmoscap2v3) l l -tolerance 0
+lvs_check_property MP(pmoscap2v3) w w -tolerance 0
+
+device MN (nmoscap1v) _nmoscap_12 poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmoscap_12 , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmoscap_12 , ndiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MN(nmoscap1v) l l -tolerance 0
+lvs_check_property MN(nmoscap1v) w w -tolerance 0
+
+device MN (nmoscap2v) _nmoscap_25 poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmoscap_25 , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmoscap_25 , ndiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MN(nmoscap2v) l l -tolerance 0
+lvs_check_property MN(nmoscap2v) w w -tolerance 0
+
+device MN (nmoscap1v3) _nmoscap_12_3 poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmoscap_12_3 , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmoscap_12_3 , ndiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MN(nmoscap1v3) l l -tolerance 0
+lvs_check_property MN(nmoscap1v3) w w -tolerance 0
+
+device MN (nmoscap2v3) _nmoscap_25_3 poly_conn (G) ndiff_conn (S) ndiff_conn (D) psubstrate (B) ( S D ) [
+      PROPERTY w , fw , simW , l 
+      width = PERIMETER_COINCIDE ( _nmoscap_25_3 , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _nmoscap_25_3 , ndiff_conn ) / 2 
+      w = width * 1e-06 
+      fw = width * 1e-06 
+      simW = width * 1e-06 
+      l = LENGTH * 1e-06 
+ ];
+lvs_check_property MN(nmoscap2v3) l l -tolerance 0
+lvs_check_property MN(nmoscap2v3) w w -tolerance 0
+
+device R (ressndiff) _rndiff ndiff_conn (PLUS) ndiff_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rndiff , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rndiff , ndiff_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rndiff ) * width ) ) / width ) * 10 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rndiff ) * width ) ) / width ) * 10 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rndiff ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rndiff ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rndiff ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (ressndiff) l l -tolerance 0
+lvs_check_property R (ressndiff) w w -tolerance 0
+
+device R (resnsndiff) _rndiff_nosal ndiff_conn (PLUS) ndiff_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rndiff_nosal , ndiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rndiff_nosal , ndiff_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rndiff_nosal ) * width ) ) / width ) * 100 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rndiff_nosal ) * width ) ) / width ) * 100 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rndiff_nosal ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rndiff_nosal ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rndiff_nosal ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnsndiff) l l -tolerance 0
+lvs_check_property R (resnsndiff) w w -tolerance 0
+
+device R (ressnpoly) _rnpoly poly_conn (PLUS) poly_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rnpoly , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rnpoly , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rnpoly ) * width ) ) / width ) * 10 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rnpoly ) * width ) ) / width ) * 10 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rnpoly ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rnpoly ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rnpoly ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (ressnpoly) l l -tolerance 0
+lvs_check_property R (ressnpoly) w w -tolerance 0
+
+device R (ressnpoly) _rnpolynw poly_conn (PLUS) poly_conn (MINUS) nwell_conn (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rnpolynw , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rnpolynw , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rnpolynw ) * width ) ) / width ) * 10 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rnpolynw ) * width ) ) / width ) * 10 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rnpolynw ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rnpolynw ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rnpolynw ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (ressnpoly) l l -tolerance 0
+lvs_check_property R (ressnpoly) w w -tolerance 0
+
+device R (resnsnpoly) _rnpoly_nosal poly_conn (PLUS) poly_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rnpoly_nosal , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rnpoly_nosal , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rnpoly_nosal ) * width ) ) / width ) * 100 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rnpoly_nosal ) * width ) ) / width ) * 100 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rnpoly_nosal ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rnpoly_nosal ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rnpoly_nosal ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnsnpoly) l l -tolerance 0
+lvs_check_property R (resnsnpoly) w w -tolerance 0
+
+device R (resnsnpoly) _rnpolynw_nosal poly_conn (PLUS) poly_conn (MINUS) nwell_conn (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rnpolynw_nosal , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rnpolynw_nosal , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rnpolynw_nosal ) * width ) ) / width ) * 100 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rnpolynw_nosal ) * width ) ) / width ) * 100 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rnpolynw_nosal ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rnpolynw_nosal ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rnpolynw_nosal ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnsnpoly) l l -tolerance 0
+lvs_check_property R (resnsnpoly) w w -tolerance 0
+
+device R (resspdiff) _rpdiff pdiff_conn (PLUS) pdiff_conn (MINUS) nwell_conn (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rpdiff , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rpdiff , pdiff_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rpdiff ) * width ) ) / width ) * 10 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rpdiff ) * width ) ) / width ) * 10 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rpdiff ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rpdiff ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rpdiff ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resspdiff) l l -tolerance 0
+lvs_check_property R (resspdiff) w w -tolerance 0
+
+device R (resnspdiff) _rpdiff_nosal pdiff_conn (PLUS) pdiff_conn (MINUS) nwell_conn (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rpdiff_nosal , pdiff_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rpdiff_nosal , pdiff_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rpdiff_nosal ) * width ) ) / width ) * 150 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rpdiff_nosal ) * width ) ) / width ) * 150 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rpdiff_nosal ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rpdiff_nosal ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rpdiff_nosal ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnspdiff) l l -tolerance 0
+lvs_check_property R (resnspdiff) w w -tolerance 0
+
+device R (ressppoly) _rppoly poly_conn (PLUS) poly_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rppoly , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rppoly , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rppoly ) * width ) ) / width ) * 10 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rppoly ) * width ) ) / width ) * 10 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rppoly ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rppoly ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rppoly ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (ressppoly) l l -tolerance 0
+lvs_check_property R (ressppoly) w w -tolerance 0
+
+device R (ressppoly) _rppolynw poly_conn (PLUS) poly_conn (MINUS) nwell_conn (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rppolynw , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rppolynw , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rppolynw ) * width ) ) / width ) * 10 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rppolynw ) * width ) ) / width ) * 10 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rppolynw ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rppolynw ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rppolynw ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (ressppoly) l l -tolerance 0
+lvs_check_property R (ressppoly) w w -tolerance 0
+
+device R (resnsppoly) _rppoly_nosal poly_conn (PLUS) poly_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rppoly_nosal , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rppoly_nosal , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rppoly_nosal ) * width ) ) / width ) * 400 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rppoly_nosal ) * width ) ) / width ) * 400 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rppoly_nosal ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rppoly_nosal ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rppoly_nosal ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnsppoly) l l -tolerance 0
+lvs_check_property R (resnsppoly) w w -tolerance 0
+
+device R (resnsppoly) _rppolynw_nosal poly_conn (PLUS) poly_conn (MINUS) nwell_conn (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rppolynw_nosal , poly_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rppolynw_nosal , poly_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rppolynw_nosal ) * width ) ) / width ) * 400 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rppolynw_nosal ) * width ) ) / width ) * 400 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rppolynw_nosal ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rppolynw_nosal ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rppolynw_nosal ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnsppoly) l l -tolerance 0
+lvs_check_property R (resnsppoly) w w -tolerance 0
+
+device R (resnwsti) _rnwellsti nwell_conn (PLUS) nwell_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rnwellsti , nwell_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rnwellsti , nwell_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rnwellsti ) * width ) ) / width ) * 400 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rnwellsti ) * width ) ) / width ) * 400 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rnwellsti ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rnwellsti ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rnwellsti ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnwsti) l l -tolerance 0
+lvs_check_property R (resnwsti) w w -tolerance 0
+
+device R (resnwoxide) _rnwellod nwell_conn (PLUS) nwell_conn (MINUS) psubstrate (B) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _rnwellod , nwell_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _rnwellod , nwell_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _rnwellod ) * width ) ) / width ) * 400 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _rnwellod ) * width ) ) / width ) * 400 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _rnwellod ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _rnwellod ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _rnwellod ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resnwoxide) l l -tolerance 0
+lvs_check_property R (resnwoxide) w w -tolerance 0
+
+device R (resm1) _resm1 metal1_conn (PLUS) metal1_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm1 , metal1_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm1 , metal1_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm1 ) * width ) ) / width ) * 0.08 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm1 ) * width ) ) / width ) * 0.08 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm1 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm1 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm1 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm1) l l -tolerance 0
+lvs_check_property R (resm1) w w -tolerance 0
+
+device R (resm2) _resm2 metal2_conn (PLUS) metal2_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm2 , metal2_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm2 , metal2_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm2 ) * width ) ) / width ) * 0.06 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm2 ) * width ) ) / width ) * 0.06 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm2 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm2 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm2 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm2) l l -tolerance 0
+lvs_check_property R (resm2) w w -tolerance 0
+
+device R (resm3) _resm3 metal3_conn (PLUS) metal3_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm3 , metal3_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm3 , metal3_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm3 ) * width ) ) / width ) * 0.06 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm3 ) * width ) ) / width ) * 0.06 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm3 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm3 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm3 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm3) l l -tolerance 0
+lvs_check_property R (resm3) w w -tolerance 0
+
+device R (resm4) _resm4 metal4_conn (PLUS) metal4_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm4 , metal4_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm4 , metal4_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm4 ) * width ) ) / width ) * 0.06 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm4 ) * width ) ) / width ) * 0.06 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm4 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm4 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm4 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm4) l l -tolerance 0
+lvs_check_property R (resm4) w w -tolerance 0
+
+device R (resm5) _resm5 metal5_conn (PLUS) metal5_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm5 , metal5_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm5 , metal5_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm5 ) * width ) ) / width ) * 0.06 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm5 ) * width ) ) / width ) * 0.06 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm5 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm5 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm5 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm5) l l -tolerance 0
+lvs_check_property R (resm5) w w -tolerance 0
+
+device R (resm6) _resm6 metal6_conn (PLUS) metal6_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm6 , metal6_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm6 , metal6_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm6 ) * width ) ) / width ) * 0.06 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm6 ) * width ) ) / width ) * 0.06 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm6 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm6 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm6 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm6) l l -tolerance 0
+lvs_check_property R (resm6) w w -tolerance 0
+
+device R (resm7) _resm7 metal7_conn (PLUS) metal7_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm7 , metal7_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm7 , metal7_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm7 ) * width ) ) / width ) * 0.06 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm7 ) * width ) ) / width ) * 0.06 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm7 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm7 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm7 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm7) l l -tolerance 0
+lvs_check_property R (resm7) w w -tolerance 0
+
+device R (resm8) _resm8 metal8_conn (PLUS) metal8_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm8 , metal8_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm8 , metal8_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm8 ) * width ) ) / width ) * 0.02 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm8 ) * width ) ) / width ) * 0.02 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm8 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm8 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm8 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm8) l l -tolerance 0
+lvs_check_property R (resm8) w w -tolerance 0
+
+device R (resm9) _resm9 metal9_conn (PLUS) metal9_conn (MINUS) ( PLUS MINUS ) [
+      PROPERTY r , segR , w , segW , effW , l , segL , effL 
+      width = PERIMETER_COINCIDE ( _resm9 , metal9_conn ) / 2 
+      LENGTH = PERIMETER_OUTSIDE ( _resm9 , metal9_conn ) / 2 
+      r = ( ( LENGTH - ( 0.45 * BENDS ( _resm9 ) * width ) ) / width ) * 0.02 
+      segR = ( ( LENGTH - ( 0.45 * BENDS ( _resm9 ) * width ) ) / width ) * 0.02 
+      w = width * 1e-06 
+      segW = width * 1e-06 
+      effW = width * 1e-06 
+      l = ( LENGTH - ( 0.45 * BENDS ( _resm9 ) * width ) ) * 1e-06 
+      segL = ( LENGTH - ( 0.45 * BENDS ( _resm9 ) * width ) ) * 1e-06 
+      effL = ( LENGTH - ( 0.45 * BENDS ( _resm9 ) * width ) ) * 1e-06 
+ ];
+lvs_check_property R (resm9) l l -tolerance 0
+lvs_check_property R (resm9) w w -tolerance 0
+
+device D (ndio) _ndio psubstrate (PLUS) ndiff_conn (MINUS) [
+      PROPERTY area 
+      area = area ( _ndio ) * 1e-12 
+ ];
+lvs_check_property D (ndio) A A -tolerance 0
+
+device D (pdio) _pdio pdiff_conn (PLUS) nwell_conn (MINUS) [
+      PROPERTY area 
+      area = area ( _pdio ) * 1e-12 
+ ];
+lvs_check_property D (pdio) A A -tolerance 0
+
+device Q (vpnp2) _vpnp2 psubstrate (C) nwell_conn (B) pdiff_conn (E) [
+      PROPERTY area 
+      area = area ( _vpnp2 ) * 1 
+ ];
+lvs_check_property Q (vpnp2) A A -tolerance 0
+
+device Q (vpnp5) _vpnp5 psubstrate (C) nwell_conn (B) pdiff_conn (E) [
+      PROPERTY area 
+      area = area ( _vpnp5 ) * 1 
+ ];
+lvs_check_property Q (vpnp5) A A -tolerance 0
+
+device Q (vpnp10) _vpnp10 psubstrate (C) nwell_conn (B) pdiff_conn (E) [
+      PROPERTY area 
+      area = area ( _vpnp10 ) * 1 
+ ];
+lvs_check_property Q (vpnp10) A A -tolerance 0
+
+device Q (pnp) _pnp psubstrate (C) nwell_conn (B) pdiff_conn (E) [
+      PROPERTY area 
+      area = area ( _pnp ) * 1 
+ ];
+lvs_check_property Q (pnp) A A -tolerance 0
+
+device Q (npn) _npn npn_coll (C) npn_base (B) npn_emit (E) [
+      PROPERTY area 
+      area = area ( _npn ) * 1 
+ ];
+lvs_check_property Q (npn) A A -tolerance 0
+
+
+
+
+

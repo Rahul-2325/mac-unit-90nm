@@ -1,0 +1,14 @@
+# EDA work products — regenerable, keep the repo lean
+xcelium.d/
+waves.shm/
+cov_work/
+*.log
+*.logv
+innovus.cmd*
+xrun.history
+xrun.key
+xrun.log
+*.shm/
+mac.enc.dat/
+html_*/
+nohup.out
