@@ -210,8 +210,9 @@ Final signoff GDS: [`verification/gds/mac_final.gds`](verification/gds/mac_final
 │   ├── gds/mac_final.gds        # final signed-off layout
 │   └── mac_postroute_lvs.v      # LVS source netlist
 └── docs/
-    ├── DRC_VERIFICATION_GUIDE.md  # complete how-to: rules → run → errors → fixes
-    └── images/                    # all figures used above
+    ├── DRC_VERIFICATION_GUIDE.md   # complete how-to: rules → run → errors → fixes
+    ├── DRC_Error_Rectification_Guide.pdf  # visual step-by-step Innovus repair tutorial
+    └── images/                     # all figures used above
 ```
 
 ## Tools & Environment
